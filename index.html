@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HangeulGo - Learn Korean</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav id="navbar">
+    <div class="nav-brand">
+      <span class="logo">&#54620;</span>
+      <span class="brand-text">HangeulGo</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" data-section="home" class="nav-link active">Home</a></li>
+      <li><a href="#" data-section="hangul" class="nav-link">Hangul</a></li>
+      <li><a href="#" data-section="vocabulary" class="nav-link">Vocabulary</a></li>
+      <li><a href="#" data-section="grammar" class="nav-link">Grammar</a></li>
+      <li><a href="#" data-section="phrases" class="nav-link">Phrases</a></li>
+      <li><a href="#" data-section="flashcards" class="nav-link">Flashcards</a></li>
+      <li><a href="#" data-section="quiz" class="nav-link">Quiz</a></li>
+    </ul>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">&#9776;</button>
+  </nav>
+
+  <!-- Home Section -->
+  <section id="home" class="section active">
+    <div class="hero">
+      <h1>Welcome to <span class="highlight">HangeulGo</span></h1>
+      <p class="subtitle">Your journey to learning Korean starts here</p>
+      <div class="hero-hangul">&#54620;&#44397;&#50612;</div>
+      <p class="hero-desc">Master Hangul, build vocabulary, learn grammar, and practice with quizzes and flashcards.</p>
+      <div class="feature-cards">
+        <div class="feature-card" data-goto="hangul">
+          <div class="feature-icon">&#12593;</div>
+          <h3>Hangul</h3>
+          <p>Learn the Korean alphabet with interactive charts and audio guides</p>
+        </div>
+        <div class="feature-card" data-goto="vocabulary">
+          <div class="feature-icon">&#128218;</div>
+          <h3>Vocabulary</h3>
+          <p>Build your word bank with categorized vocabulary lists</p>
+        </div>
+        <div class="feature-card" data-goto="grammar">
+          <div class="feature-icon">&#128221;</div>
+          <h3>Grammar</h3>
+          <p>Understand sentence structures and grammar patterns</p>
+        </div>
+        <div class="feature-card" data-goto="phrases">
+          <div class="feature-icon">&#128172;</div>
+          <h3>Phrases</h3>
+          <p>Essential phrases for daily conversation</p>
+        </div>
+        <div class="feature-card" data-goto="flashcards">
+          <div class="feature-icon">&#127183;</div>
+          <h3>Flashcards</h3>
+          <p>Review and memorize with spaced repetition flashcards</p>
+        </div>
+        <div class="feature-card" data-goto="quiz">
+          <div class="feature-icon">&#127942;</div>
+          <h3>Quiz</h3>
+          <p>Test your knowledge with interactive quizzes</p>
+        </div>
+      </div>
+    </div>
+    <div class="progress-overview">
+      <h2>Your Progress</h2>
+      <div class="progress-bars">
+        <div class="progress-item">
+          <span>Hangul</span>
+          <div class="progress-bar"><div class="progress-fill" id="prog-hangul" style="width:0%"></div></div>
+          <span class="progress-pct" id="pct-hangul">0%</span>
+        </div>
+        <div class="progress-item">
+          <span>Vocabulary</span>
+          <div class="progress-bar"><div class="progress-fill" id="prog-vocab" style="width:0%"></div></div>
+          <span class="progress-pct" id="pct-vocab">0%</span>
+        </div>
+        <div class="progress-item">
+          <span>Quiz Score</span>
+          <div class="progress-bar"><div class="progress-fill" id="prog-quiz" style="width:0%"></div></div>
+          <span class="progress-pct" id="pct-quiz">0%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hangul Section -->
+  <section id="hangul" class="section">
+    <h2>Learn Hangul <span class="korean-label">&#54620;&#44544;</span></h2>
+    <p class="section-desc">Hangul is the Korean writing system, invented in 1443 by King Sejong the Great. It is one of the most scientific and logical writing systems in the world.</p>
+
+    <div class="hangul-tabs">
+      <button class="hangul-tab active" data-tab="consonants">Consonants (&#51088;&#51020;)</button>
+      <button class="hangul-tab" data-tab="vowels">Vowels (&#47784;&#51020;)</button>
+      <button class="hangul-tab" data-tab="double-consonants">Double Consonants</button>
+      <button class="hangul-tab" data-tab="compound-vowels">Compound Vowels</button>
+    </div>
+
+    <div id="hangul-chart" class="hangul-chart"></div>
+
+    <div class="hangul-detail-card" id="hangul-detail" style="display:none;">
+      <button class="close-detail" id="close-hangul-detail">&times;</button>
+      <div class="detail-char" id="detail-char"></div>
+      <div class="detail-roman" id="detail-roman"></div>
+      <div class="detail-name" id="detail-name"></div>
+      <div class="detail-example" id="detail-example"></div>
+      <button class="btn btn-speak" id="btn-speak-hangul">Hear Pronunciation</button>
+    </div>
+  </section>
+
+  <!-- Vocabulary Section -->
+  <section id="vocabulary" class="section">
+    <h2>Vocabulary <span class="korean-label">&#50612;&#55064;</span></h2>
+    <p class="section-desc">Build your Korean vocabulary with categorized word lists. Click any word to hear its pronunciation.</p>
+
+    <div class="vocab-categories" id="vocab-categories"></div>
+    <div class="vocab-list" id="vocab-list"></div>
+  </section>
+
+  <!-- Grammar Section -->
+  <section id="grammar" class="section">
+    <h2>Grammar <span class="korean-label">&#47928;&#48277;</span></h2>
+    <p class="section-desc">Korean grammar follows Subject-Object-Verb (SOV) order. Learn the key grammar patterns below.</p>
+    <div class="grammar-lessons" id="grammar-lessons"></div>
+  </section>
+
+  <!-- Phrases Section -->
+  <section id="phrases" class="section">
+    <h2>Essential Phrases <span class="korean-label">&#54364;&#54788;</span></h2>
+    <p class="section-desc">Useful phrases for everyday conversations in Korean.</p>
+    <div class="phrase-categories" id="phrase-categories"></div>
+    <div class="phrase-list" id="phrase-list"></div>
+  </section>
+
+  <!-- Flashcards Section -->
+  <section id="flashcards" class="section">
+    <h2>Flashcards <span class="korean-label">&#54540;&#47000;&#49884; &#52852;&#46300;</span></h2>
+    <p class="section-desc">Tap cards to flip them. Test your recall by showing the Korean first, then revealing the English.</p>
+
+    <div class="flashcard-controls">
+      <select id="flashcard-deck">
+        <option value="hangul">Hangul</option>
+        <option value="numbers">Numbers</option>
+        <option value="greetings">Greetings</option>
+        <option value="food">Food &amp; Drink</option>
+        <option value="family">Family</option>
+        <option value="colors">Colors</option>
+      </select>
+      <button class="btn" id="btn-shuffle">Shuffle</button>
+      <button class="btn" id="btn-prev-card">&#9664; Prev</button>
+      <span id="card-counter">1 / 10</span>
+      <button class="btn" id="btn-next-card">Next &#9654;</button>
+    </div>
+
+    <div class="flashcard-container">
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-inner">
+          <div class="flashcard-front" id="fc-front">
+            <div class="fc-char">&#54620;</div>
+            <div class="fc-hint">Tap to flip</div>
+          </div>
+          <div class="flashcard-back" id="fc-back">
+            <div class="fc-answer">han</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="flashcard-score">
+      <button class="btn btn-know" id="btn-know">I knew it &#10003;</button>
+      <button class="btn btn-skip" id="btn-skip">Still learning &#10007;</button>
+    </div>
+  </section>
+
+  <!-- Quiz Section -->
+  <section id="quiz" class="section">
+    <h2>Quiz <span class="korean-label">&#53300;&#51592;</span></h2>
+    <p class="section-desc">Test your Korean knowledge. Choose a quiz type and difficulty.</p>
+
+    <div class="quiz-setup" id="quiz-setup">
+      <div class="quiz-option-group">
+        <label>Quiz Type</label>
+        <select id="quiz-type">
+          <option value="hangul-to-roman">Hangul &rarr; Romanization</option>
+          <option value="roman-to-hangul">Romanization &rarr; Hangul</option>
+          <option value="korean-to-english">Korean &rarr; English</option>
+          <option value="english-to-korean">English &rarr; Korean</option>
+          <option value="listening">Listening</option>
+        </select>
+      </div>
+      <div class="quiz-option-group">
+        <label>Category</label>
+        <select id="quiz-category">
+          <option value="hangul">Hangul</option>
+          <option value="numbers">Numbers</option>
+          <option value="greetings">Greetings</option>
+          <option value="food">Food &amp; Drink</option>
+          <option value="family">Family</option>
+          <option value="colors">Colors</option>
+          <option value="all">All Categories</option>
+        </select>
+      </div>
+      <div class="quiz-option-group">
+        <label>Number of Questions</label>
+        <select id="quiz-count">
+          <option value="5">5</option>
+          <option value="10" selected>10</option>
+          <option value="20">20</option>
+        </select>
+      </div>
+      <button class="btn btn-start-quiz" id="btn-start-quiz">Start Quiz</button>
+    </div>
+
+    <div class="quiz-area" id="quiz-area" style="display:none;">
+      <div class="quiz-progress">
+        <span id="quiz-progress-text">Question 1 / 10</span>
+        <div class="progress-bar"><div class="progress-fill" id="quiz-progress-bar" style="width:10%"></div></div>
+        <span class="quiz-score-live">Score: <span id="quiz-live-score">0</span></span>
+      </div>
+      <div class="quiz-question" id="quiz-question"></div>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-results" id="quiz-results" style="display:none;">
+      <h3>Quiz Complete!</h3>
+      <div class="results-score" id="results-score"></div>
+      <div class="results-breakdown" id="results-breakdown"></div>
+      <button class="btn" id="btn-retry-quiz">Try Again</button>
+      <button class="btn" id="btn-new-quiz">New Quiz</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>HangeulGo &mdash; Learn Korean with ease. &copy; 2026</p>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
